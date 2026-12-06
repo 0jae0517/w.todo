@@ -1,5 +1,7 @@
 # w.todo
 
+<img src="docs/images/hero.jpg" alt="w.todo: 종이 플래너처럼 쓰는 할 일 앱">
+
 친구와 할 일을 공유하고, 다른 사람의 루틴을 가져오고, 나에게 맞는 집중 시간을 찾는 할 일 앱
 
 - **친구와 할 일 공유**: 서로의 오늘 할 일을 보고, 완료한 일에 감정표현으로 응원
@@ -10,9 +12,8 @@
 - 개인정보처리방침: https://wtodo.net/privacy.html
 
 <p>
-  <img src="docs/screenshots/friend.png" width="240" alt="친구 할 일 보기">
-  <img src="docs/screenshots/template-view.png" width="240" alt="루틴 템플릿">
-  <img src="docs/screenshots/me-focus.png" width="240" alt="집중 패턴">
+  <img src="docs/images/planner-themes.jpg" width="49%" alt="플래너 화면: 기본 테마와 칠판 테마">
+  <img src="docs/images/office.jpg" width="49%" alt="맞팔 친구 도트 오피스">
 </p>
 
 ## 주요 기능
