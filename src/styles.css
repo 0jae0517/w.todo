@@ -536,7 +536,6 @@ input, select {
 .heat-cell.future { visibility: hidden; }
 .heat-cell.picked { outline: 2px solid var(--text); outline-offset: 0; }
 .heat-info { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-.friend-heat { margin: 16px; }
 
 /* focus pattern */
 .pattern-summary { margin: 0 0 12px; font-size: 15px; }

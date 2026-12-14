@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { addDays, dayLabel, monthGrid, todayKey } from '../date'
+import { dayLabel, monthGrid, todayKey } from '../date'
 import { holidayName } from '../holidays'
 import { block, byTodo, followingIds, follow, friendCourses, friendData, react, reactionsFor, unfollow, unreact, type FollowState, type Profile, type Reaction } from '../social'
 import { currentUserId } from '../sync'
@@ -9,7 +9,6 @@ import { TimetableGrid } from './Timetable'
 import { useStore } from '../store'
 import Calendar, { type DayStat } from './Calendar'
 import DayList from './DayList'
-import Heatmap from './Heatmap'
 import { ReportLink } from './Admin'
 import { ChevronLeftIcon } from './Icons'
 import { UnfollowConfirm } from './ConfirmDialog'
@@ -58,16 +57,6 @@ export default function FriendView({ friend, onBack }: { friend: Profile; onBack
       alive = false
     }
   }, [friend.id, from, to, isFollowing])
-
-  // a year of todos for the grass grid
-  const [year, setYear] = useState<Todo[]>([])
-  useEffect(() => {
-    if (!isFollowing) return setYear([])
-    const today = todayKey()
-    friendData(friend.id, addDays(today, -7 * 53), today)
-      .then((d) => setYear(d.todos))
-      .catch(() => {})
-  }, [friend.id, isFollowing])
 
   const dayTodos = data.todos.filter((t) => t.date === selected)
   const doneIds = dayTodos.filter((t) => t.done).map((t) => t.id).join(',')
@@ -193,12 +182,6 @@ export default function FriendView({ friend, onBack }: { friend: Profile; onBack
             myId={myId}
             onReact={onReact}
           />
-          {year.length > 0 && (
-            <section className="card friend-heat">
-              <h3 className="sub-title">잔디</h3>
-              <Heatmap todos={year} categories={data.categories} />
-            </section>
-          )}
           </>
           )}
         </>
