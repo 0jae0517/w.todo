@@ -37,7 +37,7 @@ const ORPHAN: Category = {
 }
 
 /** rows the sheet is padded to, so a short day still looks like a planner page */
-const MIN_ROWS = 10
+const MIN_ROWS = 4
 
 export default function DayList({ date, categories, todos, reactions, myId, onOpenTodo, onReact, onEditCategory }: Props) {
   const [adding, setAdding] = useState<string | null>(null)
